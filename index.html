@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en" class="locked">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>You opened my heart</title>
+<meta name="claude:search" content="A one-page proposal site in two shades of green. A heart-shaped padlock opens with a tap on the key, a Khasi poem scrolls past with photos and handwritten captions, and the page ends with a Yes or No question that shows a different message for each answer. Also known as a love letter website, a digital proposal or a romantic scroll story.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,300..700,0..100,0..1;1,9..144,300..700,0..100,0..1&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--deep:#0a3a28;--mint:#d6f0dd;--deep-rgb:10 58 40;--mint-rgb:214 240 221;--serif:'Fraunces',Georgia,'Times New Roman',serif;--sans:'Instrument Sans',system-ui,-apple-system,'Segoe UI',sans-serif;--hand:'Caveat','Segoe Script','Bradley Hand',cursive;color-scheme:dark}
+/* Layout idea: the page trades between two greens, deep forest and pale mint, with scalloped edges like leaves. A heart padlock is the front door. */
+*{box-sizing:border-box}
+html{background:var(--deep)}
+html.locked,html.locked body{overflow:hidden;height:100%}
+body{margin:0;background:var(--deep);color:var(--mint);font:400 1.0625rem/1.6 var(--sans);-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+button{font:inherit;color:inherit}
+[hidden]{display:none!important}
+:focus-visible{outline:3px solid var(--mint);outline-offset:4px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<noscript><style>#gate{display:none}html.locked,html.locked body{overflow:auto;height:auto}</style></noscript>
+</head>
+<body>
+
+<!-- ============ THE LOCK ============ -->
+<style>
+#gate{position:fixed;inset:0;z-index:50;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(10px,2.2vh,22px);padding:24px 20px;text-align:center;background:radial-gradient(120% 90% at 50% 40%,rgb(var(--mint-rgb)/.17),transparent 62%),var(--deep);clip-path:circle(150% at 50% 42%);transition:clip-path 1.1s cubic-bezier(.7,0,.2,1)}
+#gate.leaving{clip-path:circle(0% at 50% 42%)}
+#leaves{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.kicker{position:relative;margin:0;font:500 .78rem/1 var(--sans);letter-spacing:.24em;text-transform:uppercase;opacity:.8;transition:opacity .4s}
+#gate.s1 .kicker{opacity:0}
+.scene{position:relative;display:block;padding:0;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.scene:disabled{cursor:default}
+.scene svg{display:block;height:min(50vh,410px);width:auto;overflow:visible}
+.scene .m{fill:var(--mint)}
+#shackle path{fill:none;stroke:var(--mint);stroke-width:13;stroke-linecap:round}
+#shackle{transform-box:view-box;transform-origin:156px 96px;transition:transform .8s cubic-bezier(.34,1.56,.64,1)}
+#gate.open #shackle{transform:translateY(-8px) rotate(24deg)}
+.hb{fill:var(--mint)}
+.hl{fill:none;stroke:var(--deep);stroke-opacity:.16;stroke-width:5;stroke-linecap:round}
+.kh{fill:var(--deep)}
+#heart{transform-box:fill-box;transform-origin:50% 55%}
+#gate.open #heart{filter:drop-shadow(0 0 20px rgb(var(--mint-rgb)/.75));animation:beat 1.7s ease-in-out .4s infinite}
+#ring{fill:none;stroke:var(--mint);stroke-width:3;opacity:0;transform-box:fill-box;transform-origin:center}
+#gate.open #ring{animation:ripple 1.5s ease-out 1}
+#halo{opacity:0;transition:opacity 1s}
+#gate.open #halo{opacity:1}
+.key{fill:var(--mint);stroke:var(--deep);stroke-width:3.5;stroke-linejoin:round}
+#keymove{transition:transform .95s cubic-bezier(.65,0,.35,1)}
+#gate.s1 #keymove{transform:translateY(-135px)}
+#keyturn{transform-box:view-box;transform-origin:120px 150px;transition:transform .5s cubic-bezier(.5,0,.2,1),opacity .5s}
+#gate.s2 #keyturn{transform:rotate(-90deg)}
+#gate.open #keyturn{opacity:0;transition:transform .5s,opacity .6s .45s}
+#gate:not(.s1) #keyidle{animation:bob 2.2s ease-in-out infinite}
+.say{position:relative;display:grid;place-items:center;min-height:5.6rem;width:100%}
+.say>*{grid-area:1/1}
+.hint{margin:0;font:italic 400 1.4rem/1.2 var(--serif);transition:opacity .3s}
+#gate.s1 .hint{opacity:0}
+.opened{margin:0;font:500 clamp(2.1rem,9vw,3.6rem)/1.05 var(--serif);font-variation-settings:'SOFT' 100,'WONK' 1;letter-spacing:-.01em}
+.opened span{display:inline-block;opacity:0;transform:translateY(16px);transition:opacity .8s,transform .8s;transition-delay:calc(var(--i)*.17s)}
+#gate.open .opened span{opacity:1;transform:none}
+.enter{position:relative;min-height:54px;padding:.8rem 2.2rem;border:2px solid var(--mint);border-radius:999px;background:var(--mint);color:var(--deep);font:600 1.15rem var(--sans);cursor:pointer;opacity:0;visibility:hidden;transform:translateY(8px);transition:opacity .6s,transform .6s,visibility 0s .6s}
+#gate.ready .enter{opacity:1;visibility:visible;transform:none;transition:opacity .6s,transform .6s}
+@keyframes bob{50%{transform:translateY(-7px)}}
+@keyframes beat{0%,100%{transform:scale(1)}12%{transform:scale(1.07)}24%{transform:scale(1)}36%{transform:scale(1.05)}48%{transform:scale(1)}}
+@keyframes ripple{0%{opacity:.8;transform:scale(1)}100%{opacity:0;transform:scale(11)}}
+</style>
+<div id="gate" role="dialog" aria-label="A locked heart">
+  <canvas id="leaves" aria-hidden="true"></canvas>
+  <p class="kicker">Something is locked here</p>
+  <button class="scene" id="scene" type="button" aria-label="Tap the key to unlock the heart">
+    <svg viewBox="0 0 240 385" aria-hidden="true" focusable="false">
+      <defs>
+        <radialGradient id="haloGrad" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#d6f0dd" stop-opacity=".5"/><stop offset="1" stop-color="#d6f0dd" stop-opacity="0"/></radialGradient>
+      </defs>
+      <circle id="halo" cx="120" cy="150" r="150" fill="url(#haloGrad)"/>
+      <g id="shackle"><path d="M84 96V70A36 36 0 0 1 156 70V96"/></g>
+      <g id="heart">
+        <path class="hb" d="M120 262C40 200 14 150 14 118C14 84 40 64 68 64C90 64 108 76 120 96C132 76 150 64 172 64C200 64 226 84 226 118C226 150 200 200 120 262Z"/>
+        <path class="hl" d="M38 116C38 98 50 86 68 86"/>
+        <circle class="kh" cx="120" cy="148" r="15"/>
+        <path class="kh" d="M112 156H128L134 198H106Z"/>
+      </g>
+      <circle id="ring" cx="120" cy="148" r="18"/>
+      <g id="keyturn"><g id="keymove"><g id="keyidle"><g transform="translate(120 285) scale(.85)">
+        <path class="key" d="M-5.5 5Q-5.5 0 0 0Q5.5 0 5.5 5V74H-5.5Z"/>
+        <path class="key" d="M5.5 10H17V19H5.5ZM5.5 28H14V36H5.5Z"/>
+        <path class="key" fill-rule="evenodd" d="M-21 92a21 21 0 1 0 42 0a21 21 0 1 0 -42 0ZM-10 92a10 10 0 1 1 20 0a10 10 0 1 1 -20 0Z"/>
+      </g></g></g></g>
+    </svg>
+  </button>
+  <div class="say" role="status">
+    <p class="hint">Tap the key</p>
+    <h1 class="opened" aria-hidden="true"><span style="--i:0">You</span> <span style="--i:1">opened</span> <span style="--i:2">my</span> <span style="--i:3">heart.</span></h1>
+  </div>
+  <button class="enter" id="enter" type="button">Come in</button>
+</div>
+
+<!-- ============ HERO ============ -->
+<style>
+.hero{position:relative;padding:clamp(40px,8vw,96px) 20px clamp(56px,9vw,110px);background:radial-gradient(80% 60% at 75% 40%,rgb(var(--mint-rgb)/.1),transparent 70%),var(--deep)}
+.hero-in{max-width:1120px;margin:0 auto;display:grid;gap:44px;align-items:center}
+@media(min-width:900px){.hero-in{grid-template-columns:.9fr 1.1fr;gap:72px}}
+.hero h1{margin:0;font:600 clamp(2.7rem,10vw,5.8rem)/.98 var(--serif);font-variation-settings:'SOFT' 100,'WONK' 1;letter-spacing:-.025em;text-wrap:balance;outline:none}
+.hero h1 em{font-style:italic;font-weight:400}
+.hero .sub{max-width:30ch;margin:1.1em 0 0;font:400 1.2rem/1.5 var(--serif);opacity:.88}
+.cue{display:inline-flex;align-items:center;gap:12px;margin-top:2.2em;font:500 .78rem/1 var(--sans);letter-spacing:.22em;text-transform:uppercase;opacity:.75}
+.cue i{display:block;width:1px;height:42px;background:var(--mint);transform-origin:top;animation:drip 2.2s ease-in-out infinite}
+@keyframes drip{0%{transform:scaleY(0)}60%{transform:scaleY(1)}100%{transform:scaleY(1);opacity:0}}
+.bloom{margin:0;position:relative}
+.bloom img{width:100%;height:auto;border-radius:28px;box-shadow:0 0 0 10px var(--deep),0 0 0 11px rgb(var(--mint-rgb)/.4)}
+.bloom figcaption{margin-top:26px;text-align:right;font:500 1.7rem/1.15 var(--hand);transform:rotate(-1.5deg)}
+.entered .hero h1,.entered .hero .sub,.entered .hero .cue,.entered .bloom{animation:rise .9s cubic-bezier(.2,.8,.2,1) both}
+.entered .hero .sub{animation-delay:.15s}
+.entered .hero .cue{animation-delay:.3s}
+.entered .bloom{animation-delay:.2s}
+@keyframes rise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+</style>
+<header class="hero">
+  <div class="hero-in">
+    <div>
+      <h1 id="top" tabindex="-1">I have something to <em>ask</em> you.</h1>
+      <p class="sub">Five lines from my heart, and five photos of me trying to look calm while I say them.</p>
+      <span class="cue" aria-hidden="true"><i></i>Keep scrolling</span>
+    </div>
+    <figure class="bloom">
+      <img src="img/hero.jpg" width="1400" height="903" alt="Close-up selfie with a large glowing golden flower tucked behind one ear.">
+      <figcaption>Winter outside, a flower in my hair, and all of this for you.</figcaption>
+    </figure>
+  </div>
+</header>
+
+<!-- ============ THE POEM ============ -->
+<style>
+.poem{position:relative;padding:calc(14px + clamp(20px,5vw,56px)) 20px clamp(40px,7vw,90px);color:var(--deep);background-color:var(--mint);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Cg fill='%230a3a28' fill-opacity='.075'%3E%3Cpath transform='translate(22 40) rotate(-38)' d='M0 0C9-17 30-17 44 0C30 17 9 17 0 0Z'/%3E%3Cpath transform='translate(118 58) rotate(24)' d='M0 0C9-17 30-17 44 0C30 17 9 17 0 0Z'/%3E%3Cpath transform='translate(70 150) rotate(-150)' d='M0 0C9-17 30-17 44 0C30 17 9 17 0 0Z'/%3E%3Cpath transform='translate(150 140) rotate(70)' d='M0 0C9-17 30-17 44 0C30 17 9 17 0 0Z'/%3E%3C/g%3E%3C/svg%3E")}
+.poem::before,.final::before{content:'';position:absolute;top:0;left:0;right:0;height:14px;background:radial-gradient(circle at 14px 0,var(--deep) 14px,transparent 14.5px) 0 0/28px 14px repeat-x}
+.poem :focus-visible{outline-color:var(--deep)}
+.stanza{display:grid;gap:40px;align-items:center;max-width:1060px;margin:0 auto;padding:clamp(40px,7vw,84px) 0}
+.stanza+.stanza{border-top:1px solid rgb(var(--deep-rgb)/.2)}
+@media(min-width:880px){.stanza{grid-template-columns:1.15fr .85fr;gap:84px}.stanza:nth-child(even){grid-template-columns:.85fr 1.15fr}.stanza:nth-child(even) .verse{order:2}}
+.num{display:flex;gap:7px;margin:0 0 22px}
+.num i{width:11px;height:11px;border-radius:50%;border:1.5px solid var(--deep)}
+.num i.on{background:var(--deep)}
+.said{margin:0 0 .55em;font:350 clamp(1.3rem,.95rem + 1.7vw,2.05rem)/1.3 var(--serif);font-variation-settings:'SOFT' 100;text-wrap:balance}
+.ask{margin:0;font:italic 500 clamp(1.95rem,1.2rem + 3.7vw,3.6rem)/1.1 var(--serif);font-variation-settings:'SOFT' 100,'WONK' 1;text-wrap:balance}
+.ask span{padding-bottom:.14em;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='8' viewBox='0 0 28 8'%3E%3Cpath d='M0 4Q7 0 14 4T28 4' fill='none' stroke='%230a3a28' stroke-width='1.8'/%3E%3C/svg%3E") repeat-x left bottom/28px 8px}
+.snap{position:relative;justify-self:center;width:min(100%,380px);margin:0;padding:12px 12px 4px;border-radius:10px;background:var(--deep);color:var(--mint);box-shadow:0 22px 44px -20px rgb(var(--deep-rgb)/.75);transform:rotate(var(--tilt,0deg));transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.snap:hover{transform:rotate(0) scale(1.025)}
+.snap img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:4px}
+.snap figcaption{padding:14px 8px 12px;text-align:center;font:500 1.55rem/1.15 var(--hand)}
+.js .rv{transform:translateY(28px) rotate(var(--tilt,0deg));transition:transform .9s cubic-bezier(.2,.8,.2,1)}
+.js .rv.in{transform:rotate(var(--tilt,0deg))}
+.js .snap.rv.in:hover{transform:rotate(0) scale(1.025)}
+</style>
+<main class="poem">
+  <article class="stanza">
+    <div class="verse rv">
+      <p class="num" role="img" aria-label="Stanza 1 of 5"><i class="on"></i><i></i><i></i><i></i><i></i></p>
+      <p class="said" lang="kha">Lada nga ong ïa kaei kaba don ha ka dohnud jong nga,</p>
+      <p class="ask" lang="kha"><span>Phin sngap ïa nga?</span></p>
+    </div>
+    <figure class="snap rv" style="--tilt:-2deg">
+      <img src="img/p1.jpg" width="900" height="1125" loading="lazy" alt="Head tilted toward the camera with a serious look, glittery eye makeup and a plaid shirt.">
+      <figcaption>Serious face on. I'm about to say something real.</figcaption>
+    </figure>
+  </article>
+
+  <article class="stanza">
+    <div class="verse rv">
+      <p class="num" role="img" aria-label="Stanza 2 of 5"><i></i><i class="on"></i><i></i><i></i><i></i></p>
+      <p class="said" lang="kha">Lada nga pan ïa ka jingïaid lang bad nga junom,</p>
+      <p class="ask" lang="kha"><span>Phin ai ïa nga?</span></p>
+    </div>
+    <figure class="snap rv" style="--tilt:1.8deg">
+      <img src="img/p2.jpg" width="900" height="1125" loading="lazy" alt="Head turned to the side with glossy lips and winged eyeliner, hair swept across the face.">
+      <figcaption>Already walking toward you, hair a mess and all.</figcaption>
+    </figure>
+  </article>
+
+  <article class="stanza">
+    <div class="verse rv">
+      <p class="num" role="img" aria-label="Stanza 3 of 5"><i></i><i></i><i class="on"></i><i></i><i></i></p>
+      <p class="said" lang="kha">Ngam tip shano ka thong jong nga,</p>
+      <p class="ask" lang="kha"><span>Hynrei phin ïaid lang bad nga ha kane ka lynti?</span></p>
+    </div>
+    <figure class="snap rv" style="--tilt:-1.6deg">
+      <img src="img/p3.jpg" width="900" height="1125" loading="lazy" alt="Scrunched, pouting expression with a finger resting on the chin.">
+      <figcaption>Me, wondering where this road goes. Still picking it with you.</figcaption>
+    </figure>
+  </article>
+
+  <article class="stanza">
+    <div class="verse rv">
+      <p class="num" role="img" aria-label="Stanza 4 of 5"><i></i><i></i><i></i><i class="on"></i><i></i></p>
+      <p class="said" lang="kha">Nga ju sngewmong wat na ki jingkren kiba rit,</p>
+      <p class="ask" lang="kha"><span>Phin pynjem mynsiem ïa nga?</span></p>
+    </div>
+    <figure class="snap rv" style="--tilt:2deg">
+      <img src="img/p4.jpg" width="900" height="1125" loading="lazy" alt="Eyes peeking just over the top of a phone.">
+      <figcaption>Peeking over my phone, waiting for one small word from you.</figcaption>
+    </figure>
+  </article>
+
+  <article class="stanza">
+    <div class="verse rv">
+      <p class="num" role="img" aria-label="Stanza 5 of 5"><i></i><i></i><i></i><i></i><i class="on"></i></p>
+      <p class="said" lang="kha">Nga long uba khyndiat eh uba eh ka jingmut,</p>
+      <p class="ask" lang="kha"><span>Phin iarap ban pynbha ïa nga?</span></p>
+    </div>
+    <figure class="snap rv" style="--tilt:-1.8deg">
+      <img src="img/p5.jpg" width="900" height="1125" loading="lazy" alt="Looking down with hair falling over the face, wearing a white graphic tee.">
+      <figcaption>Hiding behind my hair, because this part is the scariest.</figcaption>
+    </figure>
+  </article>
+</main>
+
+<!-- ============ THE QUESTION ============ -->
+<style>
+.final{position:relative;padding:calc(14px + clamp(64px,11vw,130px)) 20px clamp(64px,10vw,120px);background:var(--deep);text-align:center;background-image:radial-gradient(70% 50% at 50% 45%,rgb(var(--mint-rgb)/.1),transparent 70%)}
+.final::before{background:radial-gradient(circle at 14px 0,var(--mint) 14px,transparent 14.5px) 0 0/28px 14px repeat-x}
+.final .lead{margin:0 0 .5em;font:italic 400 1.35rem/1.3 var(--serif);opacity:.88}
+.final h2{margin:0 0 .6em;font:600 clamp(2.9rem,12vw,7.2rem)/.95 var(--serif);font-variation-settings:'SOFT' 100,'WONK' 1;letter-spacing:-.03em;text-wrap:balance}
+.choices{display:flex;flex-wrap:wrap;justify-content:center;gap:16px}
+.btn{min-width:160px;min-height:62px;padding:.9rem 2.6rem;border:2px solid var(--mint);border-radius:999px;font:600 1.35rem var(--sans);cursor:pointer;transition:transform .25s cubic-bezier(.2,.8,.2,1),background .25s,color .25s}
+.btn:hover{transform:translateY(-4px)}
+.btn.yes{background:var(--mint);color:var(--deep)}
+.btn.no{background:transparent;color:var(--mint)}
+.btn.no:hover{background:rgb(var(--mint-rgb)/.14)}
+.note{margin:30px auto 0;max-width:36ch;font-size:1rem;opacity:.78}
+.card{max-width:640px;margin:0 auto;padding:clamp(28px,6vw,56px);border-radius:32px;background:var(--mint);color:var(--deep);text-align:left;box-shadow:0 0 0 10px rgb(var(--mint-rgb)/.1);outline:none}
+.card :focus-visible{outline-color:var(--deep)}
+.card h2{margin:0 0 .45em;font:600 clamp(2.3rem,9vw,3.8rem)/1 var(--serif);font-variation-settings:'SOFT' 100,'WONK' 1;letter-spacing:-.02em}
+.card p{margin:0 0 1em;max-width:52ch;font-size:1.15rem;line-height:1.65}
+.card .sign{margin:1.2em 0 0;font:500 2rem/1.15 var(--hand)}
+.mini{display:block;width:64px;height:auto;margin-bottom:18px;fill:var(--deep);animation:beat 1.7s ease-in-out infinite;transform-origin:50% 55%}
+.back{margin-top:.4em;padding:0;border:0;border-bottom:1.5px solid var(--deep);background:none;color:var(--deep);font:600 1rem var(--sans);cursor:pointer}
+footer{padding:30px 20px 44px;background:var(--deep);text-align:center;font:400 .95rem var(--sans);opacity:.8}
+#fx{position:fixed;inset:0;z-index:60;width:100%;height:100%;pointer-events:none}
+</style>
+<section class="final" id="proposal">
+  <div id="ask">
+    <p class="lead">That was every line I had.</p>
+    <h2 id="q">Will you be mine?</h2>
+    <div class="choices">
+      <button class="btn yes" id="yes" type="button">Yes</button>
+      <button class="btn no" id="no" type="button">No</button>
+    </div>
+    <p class="note">Take your time. Either answer is okay with me.</p>
+  </div>
+
+  <div class="card" id="yesMsg" tabindex="-1" hidden>
+    <svg class="mini" viewBox="14 64 212 198" aria-hidden="true"><path d="M120 262C40 200 14 150 14 118C14 84 40 64 68 64C90 64 108 76 120 96C132 76 150 64 172 64C200 64 226 84 226 118C226 150 200 200 120 262Z"/></svg>
+    <h2>You said yes!</h2>
+    <p>My heart is doing cartwheels and I am grinning at my screen like a fool. Thank you for reading every line, for hearing me out, and for saying yes to someone who got this nervous over a button.</p>
+    <p>I still don't know exactly where this road goes, but I know who I want walking it with me. I promise snacks, silly photos and a lot of patience.</p>
+    <p>Now come find me, or text me, so I can hear it out loud. 💚</p>
+    <p class="sign">Khublei shibun, from the bottom of my heart.</p>
+  </div>
+
+  <div class="card" id="noMsg" tabindex="-1" hidden>
+    <h2>I understand.</h2>
+    <p>I understand, and I respect your decision.</p>
+    <p>Thank you for reading every line and for being honest with me. That takes kindness too. Whatever happens next, I'm glad I told you how I feel, and I hope you always feel at ease around me.</p>
+    <p class="sign">Khublei shibun for your time.</p>
+    <button class="back" id="back" type="button">Go back to the question</button>
+  </div>
+</section>
+<footer>Made by hand, for one person.</footer>
+<canvas id="fx" aria-hidden="true"></canvas>
+
+<script>
+(() => {
+  const $ = s => document.querySelector(s);
+  const html = document.documentElement;
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const MINT = '#d6f0dd', DEEP = '#0a3a28';
+  const later = (ms, fn) => setTimeout(fn, reduce ? ms / 4 : ms);
+  html.classList.add('js');
+
+  /* ---------- drifting leaves behind the lock ---------- */
+  const L = $('#leaves'), lctx = L.getContext('2d');
+  const leafShape = new Path2D('M0 0C7-12 22-12 32 0C22 12 7 12 0 0Z');
+  let LW = 0, LH = 0, leaves = [], lraf = 0;
+  const lsize = () => { const d = Math.min(devicePixelRatio || 1, 2); LW = L.clientWidth; LH = L.clientHeight; L.width = LW * d; L.height = LH * d; lctx.setTransform(d, 0, 0, d, 0, 0); };
+  const mkLeaf = first => ({ x: Math.random() * LW, y: first ? Math.random() * LH : -40, s: .5 + Math.random() * .9, r: Math.random() * 6.28, vr: (Math.random() - .5) * .014, vy: .22 + Math.random() * .45, w: Math.random() * 6.28, a: .07 + Math.random() * .2 });
+  const ldraw = () => {
+    lctx.clearRect(0, 0, LW, LH); lctx.fillStyle = MINT;
+    for (const p of leaves) { lctx.save(); lctx.globalAlpha = p.a; lctx.translate(p.x + Math.sin(p.w) * 16, p.y); lctx.rotate(p.r); lctx.scale(p.s, p.s); lctx.fill(leafShape); lctx.restore(); }
+  };
+  const ltick = () => {
+    for (const p of leaves) { p.y += p.vy; p.r += p.vr; p.w += .012; if (p.y > LH + 40) Object.assign(p, mkLeaf(false)); }
+    ldraw(); lraf = requestAnimationFrame(ltick);
+  };
+  lsize(); leaves = Array.from({ length: 28 }, () => mkLeaf(true)); ldraw();
+  if (!reduce) ltick();
+  addEventListener('resize', () => { lsize(); ldraw(); });
+
+  /* ---------- the key turns, the heart opens ---------- */
+  const gate = $('#gate'), scene = $('#scene'), enter = $('#enter');
+  let started = false;
+  scene.addEventListener('click', () => {
+    if (started) return; started = true;
+    scene.setAttribute('aria-label', 'Unlocking');
+    gate.classList.add('s1');
+    later(1000, () => gate.classList.add('s2'));
+    later(1550, () => {
+      gate.classList.add('open');
+      scene.disabled = true;
+      scene.setAttribute('aria-label', 'The heart is open');
+      $('.hint').setAttribute('aria-hidden', 'true');
+      $('.opened').setAttribute('aria-hidden', 'false');
+    });
+    later(3900, () => { gate.classList.add('ready'); enter.focus({ preventScroll: true }); });
+  });
+  enter.addEventListener('click', () => {
+    gate.classList.add('leaving');
+    html.classList.add('entered');
+    later(1100, () => {
+      gate.hidden = true; cancelAnimationFrame(lraf);
+      html.classList.remove('locked');
+      window.scrollTo(0, 0);
+      $('#top').focus({ preventScroll: true });
+    });
+  });
+
+  /* ---------- poem and photos settle into place as you scroll ---------- */
+  const rv = document.querySelectorAll('.rv');
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .18 });
+    rv.forEach(el => io.observe(el));
+  } else rv.forEach(el => el.classList.add('in'));
+
+  /* ---------- confetti of hearts and leaves ---------- */
+  const fx = $('#fx'), fctx = fx.getContext('2d');
+  const heartShape = new Path2D('M0 7C-13-3-9-15 0-8C9-15 13-3 0 7Z');
+  let FW = 0, FH = 0, parts = [], fraf = 0;
+  const fsize = () => { const d = Math.min(devicePixelRatio || 1, 2); FW = innerWidth; FH = innerHeight; fx.width = FW * d; fx.height = FH * d; fctx.setTransform(d, 0, 0, d, 0, 0); };
+  const burst = (x, y, n) => {
+    fsize();
+    for (let i = 0; i < n; i++) {
+      const a = Math.random() * 6.28, v = 4 + Math.random() * 10;
+      parts.push({ x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 7, g: .17 + Math.random() * .1, r: Math.random() * 6.28, vr: (Math.random() - .5) * .26, s: .7 + Math.random() * 1.1, sh: Math.random() < .55 ? heartShape : leafShape, dark: Math.random() < .3, t: 0, max: 110 + Math.random() * 70 });
+    }
+    if (!fraf) ftick();
+  };
+  const ftick = () => {
+    fctx.clearRect(0, 0, FW, FH);
+    parts = parts.filter(p => p.t < p.max);
+    for (const p of parts) {
+      p.t++; p.vy += p.g; p.vx *= .992; p.x += p.vx; p.y += p.vy; p.r += p.vr;
+      fctx.save(); fctx.globalAlpha = Math.min(1, (p.max - p.t) / 40);
+      fctx.translate(p.x, p.y); fctx.rotate(p.r); fctx.scale(p.s, p.s);
+      if (p.dark) { fctx.fillStyle = DEEP; fctx.strokeStyle = MINT; fctx.lineWidth = 1.6; fctx.fill(p.sh); fctx.stroke(p.sh); }
+      else { fctx.fillStyle = MINT; fctx.fill(p.sh); }
+      fctx.restore();
+    }
+    if (parts.length) fraf = requestAnimationFrame(ftick); else { fraf = 0; fctx.clearRect(0, 0, FW, FH); }
+  };
+
+  /* ---------- yes and no ---------- */
+  const ask = $('#ask'), yesMsg = $('#yesMsg'), noMsg = $('#noMsg');
+  const show = card => {
+    ask.hidden = true; card.hidden = false;
+    card.focus({ preventScroll: true });
+    card.scrollIntoView({ block: 'center', behavior: reduce ? 'auto' : 'smooth' });
+  };
+  $('#yes').addEventListener('click', e => {
+    const r = e.currentTarget.getBoundingClientRect();
+    const x = r.left + r.width / 2, y = r.top + r.height / 2;
+    show(yesMsg);
+    if (!reduce) { burst(x, y, 130); later(450, () => burst(innerWidth * .2, innerHeight * .6, 60)); later(700, () => burst(innerWidth * .8, innerHeight * .6, 60)); }
+  });
+  $('#no').addEventListener('click', () => show(noMsg));
+  $('#back').addEventListener('click', () => {
+    noMsg.hidden = true; ask.hidden = false;
+    $('#q').scrollIntoView({ block: 'center', behavior: reduce ? 'auto' : 'smooth' });
+    $('#yes').focus({ preventScroll: true });
+  });
+  addEventListener('resize', () => { if (parts.length) fsize(); });
+})();
+</script>
+</body>
+</html>
